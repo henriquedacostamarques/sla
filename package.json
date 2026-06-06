@@ -1,0 +1,21 @@
+{
+  "name": "integrative-health-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "npm@10.8.2",
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w packages/contracts && npm run build -w services/api",
+    "dev:api": "npm run dev -w services/api",
+    "test": "npm run test -w services/api",
+    "typecheck": "npm run typecheck -w packages/contracts && npm run build -w packages/contracts && npm run typecheck -w services/api"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

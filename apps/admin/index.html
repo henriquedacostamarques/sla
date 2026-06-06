@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Integrative Health Admin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Integrative Health Platform</p>
+          <h1>Admin Console</h1>
+          <p class="subtitle">
+            Operação leve para revisar família, protocolos, alertas e auditoria do MVP.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="connectDemoButton" class="primary">Conectar demo</button>
+          <button id="refreshButton" class="secondary">Atualizar tudo</button>
+        </div>
+      </header>
+
+      <section class="panel grid two">
+        <div class="field">
+          <label for="apiBaseUrl">API Base URL</label>
+          <input id="apiBaseUrl" value="http://localhost:4000" />
+        </div>
+        <div class="field">
+          <label for="tenantId">Tenant ID</label>
+          <input id="tenantId" />
+        </div>
+      </section>
+
+      <section class="grid three">
+        <article class="panel stat-card">
+          <span class="stat-label">Tenant</span>
+          <strong id="tenantName">—</strong>
+          <small id="tenantCreatedAt">—</small>
+        </article>
+        <article class="panel stat-card">
+          <span class="stat-label">Perfis</span>
+          <strong id="profileCount">0</strong>
+          <small>titular + dependentes</small>
+        </article>
+        <article class="panel stat-card">
+          <span class="stat-label">Última carga</span>
+          <strong id="lastRefreshAt">—</strong>
+          <small id="statusMessage">Aguardando conexão</small>
+        </article>
+      </section>
+
+      <section class="grid two">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Perfis familiares</h2>
+            <span id="profilesHint" class="chip">selecione um perfil</span>
+          </div>
+          <div class="field">
+            <label for="profileSelect">Perfil ativo</label>
+            <select id="profileSelect"></select>
+          </div>
+          <div id="profileCards" class="stack"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Novo perfil</h2>
+            <span class="chip">rápido</span>
+          </div>
+          <form id="createProfileForm" class="stack">
+            <div class="field">
+              <label for="profileName">Nome</label>
+              <input id="profileName" required />
+            </div>
+            <div class="grid two">
+              <div class="field">
+                <label for="profileRelationship">Relacionamento</label>
+                <select id="profileRelationship">
+                  <option value="self">Titular</option>
+                  <option value="spouse">Cônjuge</option>
+                  <option value="child">Filho(a)</option>
+                  <option value="parent">Pai/Mãe</option>
+                  <option value="other">Outro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="profileAge">Idade</label>
+                <input id="profileAge" type="number" min="0" max="120" value="30" required />
+              </div>
+            </div>
+            <button class="primary" type="submit">Criar perfil</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="grid two">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Seleção de camadas</h2>
+            <span class="chip">pipeline ativo</span>
+          </div>
+          <form id="protocolSelectionForm" class="stack">
+            <div class="field">
+              <label for="coreMethodSelect">Core Method</label>
+              <select id="coreMethodSelect"></select>
+            </div>
+            <div class="field">
+              <label for="detoxLayerSelect">Detox Layer</label>
+              <select id="detoxLayerSelect"></select>
+            </div>
+            <div class="field">
+              <label for="biohackLayerSelect">Biohack Layer</label>
+              <select id="biohackLayerSelect"></select>
+            </div>
+            <button class="primary" type="submit">Salvar seleção</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Ações rápidas</h2>
+            <span class="chip">operação</span>
+          </div>
+          <div class="actions-grid">
+            <button id="generateScriptButton" class="primary">Gerar script diário</button>
+            <button id="generateShoppingButton" class="secondary">Gerar shopping list</button>
+          </div>
+          <pre id="actionOutput" class="json-box">Nenhuma ação executada ainda.</pre>
+        </article>
+      </section>
+
+      <section class="grid two">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Upload de protocolo</h2>
+            <span class="chip">ingestão segura</span>
+          </div>
+          <form id="protocolUploadForm" class="stack">
+            <div class="grid two">
+              <div class="field">
+                <label for="protocolLayer">Camada</label>
+                <select id="protocolLayer">
+                  <option value="core_method">Core Method</option>
+                  <option value="detox_layer">Detox Layer</option>
+                  <option value="biohack_layer">Biohack Layer</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="protocolFileName">Nome do arquivo</label>
+                <input id="protocolFileName" value="custom-protocol.txt" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="protocolRawText">Conteúdo do protocolo</label>
+              <textarea
+                id="protocolRawText"
+                rows="9"
+                required
+              >Priorize proteína e fibra antes do carboidrato. Use chá digestivo após o almoço. Ajuste treino para recuperação em caso de pouco sono profundo.</textarea>
+            </div>
+            <button class="primary" type="submit">Enviar para validação</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Documentos e rulesets</h2>
+            <span class="chip">curadoria</span>
+          </div>
+          <div id="protocolDocuments" class="stack"></div>
+          <div id="protocolRulesets" class="stack"></div>
+        </article>
+      </section>
+
+      <section class="grid two">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Fila de revisao</h2>
+            <span class="chip chip-warning">human-in-the-loop</span>
+          </div>
+          <div id="reviewQueue" class="stack"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Revisar protocolo</h2>
+            <span id="reviewTargetHint" class="chip">selecione um documento</span>
+          </div>
+          <form id="protocolReviewForm" class="stack">
+            <div class="field">
+              <label for="reviewLayerOverride">Camada final</label>
+              <select id="reviewLayerOverride">
+                <option value="">Manter camada original</option>
+                <option value="core_method">Core Method</option>
+                <option value="detox_layer">Detox Layer</option>
+                <option value="biohack_layer">Biohack Layer</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reviewReason">Motivo da revisao</label>
+              <input id="reviewReason" value="Aprovado apos revisao humana." required />
+            </div>
+            <div class="field">
+              <label for="reviewTextOverride">Texto revisado opcional</label>
+              <textarea id="reviewTextOverride" rows="8"></textarea>
+            </div>
+            <div class="actions-grid">
+              <button id="approveReviewButton" class="primary" type="submit">Aprovar</button>
+              <button id="rejectReviewButton" class="secondary" type="button">Rejeitar</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <section class="grid two">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Fila de visao</h2>
+            <span class="chip chip-warning">baixa confianca</span>
+          </div>
+          <div id="visionReviewQueue" class="stack"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Revisar visao</h2>
+            <span id="visionReviewTargetHint" class="chip">selecione uma extracao</span>
+          </div>
+          <form id="visionReviewForm" class="stack">
+            <div class="field">
+              <label for="visionReviewReason">Motivo da revisao</label>
+              <input id="visionReviewReason" value="Extracao aprovada apos revisao humana." required />
+            </div>
+            <div class="field">
+              <label for="visionReviewOverrideJson">Override JSON opcional</label>
+              <textarea id="visionReviewOverrideJson" rows="10"></textarea>
+            </div>
+            <div class="actions-grid">
+              <button id="approveVisionReviewButton" class="primary" type="submit">Aprovar visao</button>
+              <button id="rejectVisionReviewButton" class="secondary" type="button">Rejeitar visao</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <section class="grid three">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Alertas</h2>
+            <span class="chip chip-warning">segurança</span>
+          </div>
+          <div id="alertsList" class="stack"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Recommendation Runs</h2>
+            <span class="chip">histórico</span>
+          </div>
+          <div id="runsList" class="stack"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Audit Events</h2>
+            <span class="chip">rastreabilidade</span>
+          </div>
+          <div id="auditList" class="stack"></div>
+        </article>
+      </section>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
